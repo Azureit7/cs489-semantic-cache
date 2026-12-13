@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Semantic cache demo</title>
+<style>
+  :root { --ink:#1b1f24; --muted:#5f6b7a; --line:#dde3ea; --hit:#1e8e3e; --miss:#e8710a; --accent:#2a6fdb; }
+  * { box-sizing:border-box; }
+  body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; color:var(--ink); margin:0; background:#f6f8fa; }
+  header { padding:20px 28px; background:#fff; border-bottom:1px solid var(--line); }
+  h1 { margin:0; font-size:20px; } header p { margin:4px 0 0; color:var(--muted); font-size:13px; }
+  main { display:grid; grid-template-columns: 1fr 320px; gap:20px; padding:20px 28px; max-width:1200px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px; padding:16px; }
+  textarea { width:100%; min-height:70px; font:inherit; padding:10px; border:1px solid var(--line); border-radius:8px; }
+  .row { display:flex; gap:10px; align-items:center; margin-top:10px; }
+  button { background:var(--accent); color:#fff; border:0; border-radius:8px; padding:9px 16px; font:inherit; cursor:pointer; }
+  select { font:inherit; padding:8px; border-radius:8px; border:1px solid var(--line); }
+  .log { margin-top:16px; display:flex; flex-direction:column; gap:10px; }
+  .item { border:1px solid var(--line); border-radius:8px; padding:12px; }
+  .badge { display:inline-block; font-size:11px; font-weight:600; padding:2px 8px; border-radius:99px; color:#fff; }
+  .hit { background:var(--hit); } .miss { background:var(--miss); }
+  .meta { color:var(--muted); font-size:12px; margin-top:6px; }
+  .q { font-weight:600; margin:6px 0; } .a { white-space:pre-wrap; font-size:14px; }
+  .stat { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px solid var(--line); font-size:14px; }
+  .stat b { font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Semantic caching for a cloud-hosted LLM</h1>
+  <p>CS489 Phase 2 prototype. Running on Amazon EC2, LLM on Amazon Bedrock, data and cache snapshots in Amazon S3.</p>
+</header>
+<main>
+  <section class="card">
+    <textarea id="q" placeholder="Ask a question, then ask it again in different words…"></textarea>
+    <div class="row">
+      <select id="policy">
+        <option value="semantic">Semantic cache (proposed)</option>
+        <option value="exact">Exact-match cache</option>
+        <option value="none">No cache</option>
+      </select>
+      <button id="go">Ask</button>
+      <button id="snap" style="background:#5f6b7a">Snapshot cache to S3</button>
+    </div>
+    <div class="log" id="log"></div>
+  </section>
+  <aside class="card">
+    <h3 style="margin-top:0">Live statistics</h3>
+    <div id="stats"></div>
+  </aside>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+function esc(s){ return String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+async function refresh() {
+  const s = await (await fetch("/stats")).json();
+  const rows = [["Requests", s.requests], ["Cache hits", s.hits], ["Hit rate", (s.hit_rate*100).toFixed(1)+" %"],
+    ["LLM calls", s.llm_calls], ["LLM cost (est.)", "$"+s.llm_cost_usd.toFixed(6)], ["Cost avoided (est.)", "$"+s.avoided_cost_usd.toFixed(6)],
+    ["Threshold τ", s.threshold], ["Cached entries", s.semantic_entries], ["LLM", s.llm], ["Region", s.region]];
+  $("stats").innerHTML = rows.map(([k,v]) => `<div class="stat"><span>${k}</span><b>${esc(v)}</b></div>`).join("");
+}
+$("go").onclick = async () => {
+  const question = $("q").value.trim(); if (!question) return;
+  $("go").disabled = true;
+  try {
+    const r = await (await fetch("/ask", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({question, policy: $("policy").value})})).json();
+    const sim = r.similarity == null ? "" : ` · similarity ${r.similarity.toFixed(3)} to “${esc(r.matched_question)}”`;
+    const el = document.createElement("div"); el.className = "item";
+    el.innerHTML = `<span class="badge ${r.cache_hit ? "hit":"miss"}">${r.cache_hit ? "CACHE HIT":"LLM CALL"}</span>
+      <div class="q">${esc(question)}</div><div class="a">${esc(r.answer)}</div>
+      <div class="meta">${r.total_ms} ms total · policy ${r.policy}${sim}${r.cache_hit ? "" : ` · ${r.tokens[0]} in / ${r.tokens[1]} out tokens`}</div>`;
+    $("log").prepend(el);
+  } finally { $("go").disabled = false; refresh(); }
+};
+$("snap").onclick = async () => { const r = await (await fetch("/snapshot", {method:"POST"})).json(); alert(`Uploaded ${r.uploaded.length} files`); };
+refresh();
+</script>
+</body>
+</html>

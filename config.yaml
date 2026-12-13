@@ -1,0 +1,48 @@
+# Central configuration. Every script reads this file; override any value with
+# an environment variable of the same name in upper case (e.g. S3_BUCKET=...).
+
+project: cs489-semantic-cache
+seed: 42
+
+# ---- AWS ----
+aws_region: eu-north-1          # Stockholm, where the team account works
+s3_bucket: "cs489-semcache-247963"
+s3_prefix: ""                              # optional sub-folder inside the bucket
+
+# ---- Data ----
+data_dir: ./data              # local working copy on the EC2 instance
+split_fractions: [0.5, 0.5]    # calibration (validation) / test, split by duplicate cluster so no question leaks
+max_stream_val: 20000         # questions in the calibration stream
+max_stream_test: 40000        # questions in the test stream
+
+# ---- Embeddings ----
+embedder: minilm              # minilm (sentence-transformers) | tfidf (offline smoke tests only)
+embedding_model: sentence-transformers/all-MiniLM-L6-v2
+embed_batch_size: 256
+
+# ---- Cache policies ----
+fixed_threshold: 0.80         # common default used by prior work (baseline)
+error_budget: 0.02            # proposed: max wrong-answer rate per request (delta)
+sweep_min: 0.60
+sweep_max: 0.99
+sweep_step: 0.01
+neighbours_k: 64              # pre-computed nearest neighbours per query (exactness is checked)
+
+# ---- LLM backend ----
+llm_backend: bedrock          # bedrock | ollama | echo (echo = offline tests only)
+bedrock_model_id: eu.amazon.nova-micro-v1:0   # EU cross-region inference profile; check with scripts/00_check_aws.py
+ollama_model: qwen2.5:0.5b
+ollama_url: http://localhost:11434
+max_output_tokens: 256
+llm_benchmark_n: 100          # real LLM calls made to measure tokens and latency
+
+# ---- Prices (USD). VERIFY against https://aws.amazon.com/bedrock/pricing/ and
+# https://aws.amazon.com/ec2/pricing/on-demand/ on the day you run, then record
+# the date in the report.
+price_input_per_1k_tokens: 0.000038
+price_output_per_1k_tokens: 0.000152
+ec2_instance_type: m7i-flex.large   # free-plan eligible, 2 vCPU / 8 GiB
+ec2_price_per_hour: 0.10175  # m7i-flex.large Linux on-demand eu-north-1, AWS price list checked 2026-12-13
+
+# ---- Prototype service ----
+service_threshold: null       # null = use the calibrated threshold from results/calibration.json

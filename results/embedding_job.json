@@ -1,0 +1,31 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T14:33:59Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "model": "sentence-transformers/all-MiniLM-L6-v2",
+  "dim": 384,
+  "val": {
+    "n": 20000,
+    "seconds": 100.64167470999999,
+    "queries_per_second": 198.72483300412284
+  },
+  "test": {
+    "n": 39989,
+    "seconds": 207.23541881600002,
+    "queries_per_second": 192.96411891591464
+  }
+}

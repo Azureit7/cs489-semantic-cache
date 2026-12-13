@@ -1,0 +1,29 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T14:40:41Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "backend": "bedrock:eu.amazon.nova-micro-v1:0",
+  "n_calls": 100,
+  "mean_input_tokens": 37.37,
+  "mean_output_tokens": 92.55,
+  "mean_latency_ms": 915.3660691499999,
+  "p50_latency_ms": 871.4368715000091,
+  "p95_latency_ms": 1410.231769900008,
+  "total_input_tokens": 3737,
+  "total_output_tokens": 9255,
+  "actual_cost_of_this_benchmark_usd": 0.0015487660000000002
+}

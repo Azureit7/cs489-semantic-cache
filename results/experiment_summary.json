@@ -1,0 +1,101 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T14:40:46Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "n_test": 39989,
+  "n_val": 20000,
+  "upper_bound_hit_rate_test": 0.16151941783990598,
+  "upper_bound_hit_rate_val": 0.1672,
+  "embed_ms_single_query": 9.237008604000039,
+  "calibration": {
+    "error_budget": 0.02,
+    "calibrated_threshold": 0.83,
+    "fixed_threshold": 0.8,
+    "calibrated_on": "val stream"
+  },
+  "policies": {
+    "exact": {
+      "sim": {
+        "threshold": null,
+        "n": 39989,
+        "hits": 113,
+        "correct_hits": 113,
+        "wrong_hits": 0,
+        "llm_calls": 39876,
+        "exact_fallbacks": 0,
+        "hit_rate": 0.0028257770886993923,
+        "error_rate": 0.0,
+        "hit_precision": 1.0
+      },
+      "replay_hits": 113,
+      "overhead_ms": 0.004481962089573929,
+      "replay_matches_simulation": true
+    },
+    "semantic_fixed": {
+      "sim": {
+        "threshold": 0.8,
+        "n": 39989,
+        "hits": 6983,
+        "correct_hits": 5104,
+        "wrong_hits": 1879,
+        "llm_calls": 33006,
+        "exact_fallbacks": 0,
+        "hit_rate": 0.174623021330866,
+        "error_rate": 0.046987921678461574,
+        "hit_precision": 0.730917943577259
+      },
+      "replay_hits": 6983,
+      "replay_correct": 5104,
+      "overhead_ms": 11.332468445881728,
+      "search_ms": 2.09545984188169,
+      "embed_ms": 9.237008604000039,
+      "replay_matches_simulation": true
+    },
+    "semantic_calibrated": {
+      "sim": {
+        "threshold": 0.83,
+        "n": 39989,
+        "hits": 6076,
+        "correct_hits": 4842,
+        "wrong_hits": 1234,
+        "llm_calls": 33913,
+        "exact_fallbacks": 0,
+        "hit_rate": 0.1519417839905974,
+        "error_rate": 0.03085848608367301,
+        "hit_precision": 0.7969058591178407
+      },
+      "replay_hits": 6076,
+      "replay_correct": 4842,
+      "overhead_ms": 11.351327957773044,
+      "search_ms": 2.1143193537730065,
+      "embed_ms": 9.237008604000039,
+      "replay_matches_simulation": true
+    }
+  },
+  "llm": {
+    "backend": "bedrock:eu.amazon.nova-micro-v1:0",
+    "n_calls": 100,
+    "mean_input_tokens": 37.37,
+    "mean_output_tokens": 92.55,
+    "mean_latency_ms": 915.3660691499999,
+    "p50_latency_ms": 871.4368715000091,
+    "p95_latency_ms": 1410.231769900008,
+    "total_input_tokens": 3737,
+    "total_output_tokens": 9255,
+    "actual_cost_of_this_benchmark_usd": 0.0015487660000000002
+  }
+}

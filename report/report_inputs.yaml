@@ -1,0 +1,14 @@
+# Manual inputs for scripts/08_build_report.py. Anything left empty shows up in
+# the report as a yellow [TEAM: ...] marker so it cannot be missed.
+title: "Semantic Caching for Reducing Cost and Latency in Cloud-Hosted LLM Applications"
+members:
+  - {name: "Serageldin Mohamed", id: "245083", email: "", role: "Dataset preparation and preprocessing (script 01), S3 bucket layout and data upload, Section III"}
+  - {name: "Mohamed Gamal Sayed Setouhy", id: "247963", email: "", role: "AWS architecture and deployment (EC2, IAM, Bedrock, S3), prototype API and live demo, Section IV"}
+  - {name: "Yassin Khedr Ali", id: "247747", email: "", role: "Baseline caches (exact-match, fixed threshold), trace simulator and its validation, Sections V-A and VI"}
+  - {name: "Ahmed Saad Mahmoud", id: "249305", email: "", role: "Proposed threshold calibration and cost model, experiments, figures and results analysis, Section VII"}
+repo_url: ""                 # e.g. https://github.com/<user>/cs489-semantic-cache
+s3_bucket: "cs489-semcache-247963"                # e.g. cs489-semcache-247963 (filled from config.yaml if empty)
+price_check_date: "Dec. 13, 2026"         # date the Bedrock and EC2 prices in config.yaml were checked, e.g. Dec. 14, 2026
+ec2_hours: "0.4"                # total running hours of the instance (EC2 console / billing)
+billing_total_usd: ""        # total from Billing > Bills for this project
+s3_storage_gb: "0.18"            # bucket size from S3 > bucket > Metrics
