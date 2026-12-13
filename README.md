@@ -53,3 +53,7 @@ python tests/test_simulate.py
 Seed 42 for splitting, sampling and stream order; the data split is by duplicate
 cluster so no question appears in both the calibration and test streams. Every
 result file stores the instance type, region, UTC time and library versions.
+
+## Two runs (13 December 2026)
+- `results_run1/`: first full run. Calibration stream 20,000 queries, calibrated threshold 0.83, wrong answers 3.09% on the test stream.
+- `results/`: final run. Calibration stream matched to the test length (40,000 queries), calibrated threshold 0.87, wrong answers 1.65% on the test stream (budget 2%). Embedding, experiments and figures were re-run; the Bedrock benchmark, scaling and load test are from the first run on the same instance.

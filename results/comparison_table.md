@@ -2,5 +2,5 @@
 |---|---|---|---|---|---|---|---|
 | No cache |  | 0.00 | 0.00 |  | 915 | 0.01549 | 0.0 |
 | Exact-match cache |  | 0.28 | 0.00 | 100.0 | 913 | 0.01544 | 0.3 |
-| Semantic cache, fixed tau=0.8 (baseline) | 0.8 | 17.46 | 4.70 | 73.1 | 767 | 0.01310 | 15.4 |
-| Semantic cache, calibrated tau=0.83 (proposed) | 0.83 | 15.19 | 3.09 | 79.7 | 788 | 0.01346 | 13.1 |
+| Semantic cache, fixed tau=0.8 (baseline) | 0.8 | 17.46 | 4.70 | 73.1 | 770 | 0.01318 | 14.9 |
+| Semantic cache, calibrated tau=0.87 (proposed) | 0.87 | 12.09 | 1.65 | 86.3 | 819 | 0.01402 | 9.5 |

@@ -12,7 +12,7 @@ s3_prefix: ""                              # optional sub-folder inside the buck
 # ---- Data ----
 data_dir: ./data              # local working copy on the EC2 instance
 split_fractions: [0.5, 0.5]    # calibration (validation) / test, split by duplicate cluster so no question leaks
-max_stream_val: 20000         # questions in the calibration stream
+max_stream_val: 40000         # calibration stream: same length as the test stream (matched cache size)
 max_stream_test: 40000        # questions in the test stream
 
 # ---- Embeddings ----

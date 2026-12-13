@@ -1,6 +1,6 @@
 {
   "env": {
-    "utc_time": "2026-12-13T14:40:46Z",
+    "utc_time": "2026-12-13T17:10:02Z",
     "python": "3.12.3",
     "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
     "cpu_count": 2,
@@ -17,13 +17,13 @@
     "v_boto3": "1.44.23"
   },
   "n_test": 39989,
-  "n_val": 20000,
+  "n_val": 40000,
   "upper_bound_hit_rate_test": 0.16151941783990598,
-  "upper_bound_hit_rate_val": 0.1672,
-  "embed_ms_single_query": 9.237008604000039,
+  "upper_bound_hit_rate_val": 0.166775,
+  "embed_ms_single_query": 11.775374894000151,
   "calibration": {
     "error_budget": 0.02,
-    "calibrated_threshold": 0.83,
+    "calibrated_threshold": 0.87,
     "fixed_threshold": 0.8,
     "calibrated_on": "val stream"
   },
@@ -42,7 +42,7 @@
         "hit_precision": 1.0
       },
       "replay_hits": 113,
-      "overhead_ms": 0.004481962089573929,
+      "overhead_ms": 0.004462657855694018,
       "replay_matches_simulation": true
     },
     "semantic_fixed": {
@@ -60,29 +60,29 @@
       },
       "replay_hits": 6983,
       "replay_correct": 5104,
-      "overhead_ms": 11.332468445881728,
-      "search_ms": 2.09545984188169,
-      "embed_ms": 9.237008604000039,
+      "overhead_ms": 14.05267604561725,
+      "search_ms": 2.277301151617099,
+      "embed_ms": 11.775374894000151,
       "replay_matches_simulation": true
     },
     "semantic_calibrated": {
       "sim": {
-        "threshold": 0.83,
+        "threshold": 0.87,
         "n": 39989,
-        "hits": 6076,
-        "correct_hits": 4842,
-        "wrong_hits": 1234,
-        "llm_calls": 33913,
+        "hits": 4836,
+        "correct_hits": 4175,
+        "wrong_hits": 661,
+        "llm_calls": 35153,
         "exact_fallbacks": 0,
-        "hit_rate": 0.1519417839905974,
-        "error_rate": 0.03085848608367301,
-        "hit_precision": 0.7969058591178407
+        "hit_rate": 0.12093325664557754,
+        "error_rate": 0.01652954562504689,
+        "hit_precision": 0.8633167907361455
       },
-      "replay_hits": 6076,
-      "replay_correct": 4842,
-      "overhead_ms": 11.351327957773044,
-      "search_ms": 2.1143193537730065,
-      "embed_ms": 9.237008604000039,
+      "replay_hits": 4836,
+      "replay_correct": 4175,
+      "overhead_ms": 14.254385678865853,
+      "search_ms": 2.479010784865702,
+      "embed_ms": 11.775374894000151,
       "replay_matches_simulation": true
     }
   },

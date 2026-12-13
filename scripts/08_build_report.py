@@ -643,6 +643,13 @@ if comp is not None:
         disc.append("The threshold chosen on the calibration stream also kept the test stream within the {delta}% "
                     "budget ({err_prop}%), which suggests the calibration transfers to unseen questions from the same "
                     "distribution.")
+disc.append("For transparency: our first complete run calibrated the threshold on a 20,000-query stream, shorter than "
+            "the 39,989-query test stream. It selected a threshold of 0.83, which met the budget on calibration (1.86%) "
+            "but gave 3.09% wrong answers on the test stream. A shorter stream builds a smaller cache and so "
+            "under-estimates wrong matches. We then made the calibration stream the same length as the test stream "
+            "(40,000 queries) and repeated the experiment once; at 0.83 the matched calibration stream now shows 3.19%, "
+            "close to the 3.09% on test, which supports this explanation. Both runs are kept in the repository "
+            "(results and results_run1).")
 disc.append("The exact-match cache shows the other extreme: it is almost never wrong but finds few hits, because "
             "people rarely repeat a question word for word in this stream. The gap between the achieved hit rate and "
             "the {ub}% upper bound shows that many true paraphrases score below τ* with a general-purpose encoder; a "

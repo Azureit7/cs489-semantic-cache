@@ -1,0 +1,43 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T17:01:53Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "source": "huggingface: nyu-mll/glue (qqp) train+validation",
+  "raw_pairs": 404276,
+  "raw_duplicate_pairs": 149263,
+  "raw_parquet_mb": 32.857917,
+  "raw_text_mb": 48.438731,
+  "dropped_missing": 0,
+  "dropped_too_short": 32,
+  "dropped_duplicate_rows": 20,
+  "clean_pairs": 404224,
+  "unique_questions": 537275,
+  "clusters": 447761,
+  "singleton_clusters": 387230,
+  "largest_cluster": 109,
+  "mean_question_words": 11.407899120562096,
+  "stream_val": {
+    "queries": 40000,
+    "clusters": 33329,
+    "queries_in_multi_question_clusters": 11155
+  },
+  "stream_test": {
+    "queries": 39989,
+    "clusters": 33530,
+    "queries_in_multi_question_clusters": 10900
+  }
+}

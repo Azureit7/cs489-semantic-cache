@@ -1,0 +1,54 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T14:46:35Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "url": "http://localhost:8000",
+  "rows": [
+    {
+      "concurrency": 1,
+      "requests": 400,
+      "throughput_rps": 37.859138111332726,
+      "mean_ms": 26.3918984825014,
+      "p95_ms": 35.976034849994676,
+      "hit_share": 1.0
+    },
+    {
+      "concurrency": 2,
+      "requests": 400,
+      "throughput_rps": 43.71932707686115,
+      "mean_ms": 45.703279025001684,
+      "p95_ms": 58.24888125002301,
+      "hit_share": 1.0
+    },
+    {
+      "concurrency": 4,
+      "requests": 400,
+      "throughput_rps": 43.71481908475743,
+      "mean_ms": 91.1645031350025,
+      "p95_ms": 137.44542475001822,
+      "hit_share": 1.0
+    },
+    {
+      "concurrency": 8,
+      "requests": 400,
+      "throughput_rps": 44.51704454717833,
+      "mean_ms": 178.743273959997,
+      "p95_ms": 248.82427170001043,
+      "hit_share": 1.0
+    }
+  ]
+}

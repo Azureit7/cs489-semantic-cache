@@ -1,0 +1,63 @@
+{
+  "env": {
+    "utc_time": "2026-12-13T14:45:36Z",
+    "python": "3.12.3",
+    "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.39",
+    "cpu_count": 2,
+    "seed": 42,
+    "aws_region": "eu-north-1",
+    "ec2_instance_id": "i-0af5c03b2cd24e906",
+    "ec2_instance_type": "m7i-flex.large",
+    "ec2_az": "eu-north-1a",
+    "v_numpy": "2.5.5",
+    "v_pandas": "3.1.2",
+    "v_faiss": "1.16.1",
+    "v_sentence_transformers": "6.3.0",
+    "v_torch": "2.15.0+cpu",
+    "v_boto3": "1.44.23"
+  },
+  "rows": [
+    {
+      "threads": 1,
+      "batch_size": 1,
+      "n": 2000,
+      "seconds": 15.755154854000011,
+      "queries_per_second": 126.94257965304786
+    },
+    {
+      "threads": 1,
+      "batch_size": 32,
+      "n": 2000,
+      "seconds": 7.353765022000061,
+      "queries_per_second": 271.9695277203791
+    },
+    {
+      "threads": 1,
+      "batch_size": 256,
+      "n": 2000,
+      "seconds": 12.830144024999981,
+      "queries_per_second": 155.88289547669382
+    },
+    {
+      "threads": 2,
+      "batch_size": 1,
+      "n": 2000,
+      "seconds": 18.18575845099997,
+      "queries_per_second": 109.97616653651457
+    },
+    {
+      "threads": 2,
+      "batch_size": 32,
+      "n": 2000,
+      "seconds": 7.509155679999935,
+      "queries_per_second": 266.34152829283425
+    },
+    {
+      "threads": 2,
+      "batch_size": 256,
+      "n": 2000,
+      "seconds": 12.274116787000025,
+      "queries_per_second": 162.94451443693893
+    }
+  ]
+}

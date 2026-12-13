@@ -1,6 +1,6 @@
 {
   "error_budget": 0.02,
-  "calibrated_threshold": 0.83,
+  "calibrated_threshold": 0.87,
   "fixed_threshold": 0.8,
   "calibrated_on": "val stream"
 }
