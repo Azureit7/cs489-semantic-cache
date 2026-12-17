@@ -1,0 +1,59 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: CS489 Lambda that summarises experiment results when they are uploaded to S3 (own role, own log group).
+Parameters:
+  BucketName: {Type: String, Default: cs489-semcache-247963}
+Resources:
+  LogGroup: {Type: AWS::Logs::LogGroup, Properties: {LogGroupName: /aws/lambda/cs489-results-summary, RetentionInDays: 14}}
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement: [{Effect: Allow, Principal: {Service: lambda.amazonaws.com}, Action: "sts:AssumeRole"}]
+      Policies:
+        - PolicyName: results-summary
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - {Effect: Allow, Action: "s3:GetObject", Resource: !Sub "arn:aws:s3:::${BucketName}/results/*"}
+              - {Effect: Allow, Action: "s3:PutObject", Resource: !Sub "arn:aws:s3:::${BucketName}/results/summary.json"}
+              - {Effect: Allow, Action: ["logs:CreateLogStream", "logs:PutLogEvents"], Resource: !GetAtt LogGroup.Arn}
+  Function:
+    Type: AWS::Lambda::Function
+    DependsOn: LogGroup
+    Properties:
+      FunctionName: cs489-results-summary
+      Runtime: python3.12
+      Handler: index.handler
+      Timeout: 30
+      Role: !GetAtt Role.Arn
+      Environment: {Variables: {ERROR_BUDGET: "0.02"}}
+      Code:
+        ZipFile: |
+          """Lambda: runs whenever results/comparison_test.csv is uploaded to S3 (end of script 04).
+          Reads the comparison table, picks the cheapest approach that keeps the wrong-answer rate within the budget,
+          and writes results/summary.json next to it, so every run leaves a machine-readable verdict."""
+          import csv, io, json, os, boto3
+
+          s3 = boto3.client("s3")
+          BUDGET = float(os.environ.get("ERROR_BUDGET", "0.02"))
+
+
+          def handler(event, context):
+              rec = event["Records"][0]["s3"]
+              bucket, key = rec["bucket"]["name"], rec["object"]["key"]
+              body = s3.get_object(Bucket=bucket, Key=key)["Body"].read().decode()
+              rows = list(csv.DictReader(io.StringIO(body)))
+              ok = [r for r in rows if float(r["error_rate"] or 0) <= BUDGET]
+              best = min(ok, key=lambda r: float(r["cost_per_1k_requests_usd"])) if ok else None
+              out = {"source": key, "error_budget": BUDGET, "approaches": len(rows),
+                     "within_budget": [r["approach"] for r in ok],
+                     "cheapest_within_budget": best and {k: best[k] for k in ("approach", "threshold", "hit_rate", "error_rate", "cost_per_1k_requests_usd", "cost_saved_pct")}}
+              s3.put_object(Bucket=bucket, Key=key.rsplit("/", 1)[0] + "/summary.json", Body=json.dumps(out, indent=1).encode(), ContentType="application/json")
+              print(json.dumps(out))
+              return out
+  S3Permission:
+    Type: AWS::Lambda::Permission
+    Properties: {FunctionName: !Ref Function, Action: "lambda:InvokeFunction", Principal: s3.amazonaws.com, SourceArn: !Sub "arn:aws:s3:::${BucketName}", SourceAccount: !Ref "AWS::AccountId"}
+Outputs:
+  FunctionArn: {Value: !GetAtt Function.Arn}

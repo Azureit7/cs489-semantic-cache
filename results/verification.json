@@ -1,0 +1,51 @@
+{
+ "questions": 537275,
+ "unique_qid": 537275,
+ "clusters": 447761,
+ "empty_text": 0,
+ "null_text": 0,
+ "split_counts": {
+  "val": 269026,
+  "test": 268249
+ },
+ "clusters_in_multiple_splits": 0,
+ "val_test_shared_clusters": 0,
+ "val_test_shared_qids": 0,
+ "stream_splits": {
+  "val": [
+   "val"
+  ],
+  "test": [
+   "test"
+  ]
+ },
+ "stream_dup_qids_within": {
+  "val": 0,
+  "test": 0
+ },
+ "emb_shape": [
+  39989,
+  384
+ ],
+ "emb_norm_min_max": [
+  0.9999998211860657,
+  1.0000001192092896
+ ],
+ "emb_rows_match_stream": true,
+ "independent_replay_test": {
+  "0.8": {
+   "hits": 6983,
+   "wrong": 1879,
+   "hit_rate": 0.174623021330866,
+   "wrong_rate": 0.046987921678461574,
+   "sec": 28.7
+  },
+  "0.87": {
+   "hits": 4836,
+   "wrong": 661,
+   "hit_rate": 0.12093325664557754,
+   "wrong_rate": 0.01652954562504689,
+   "sec": 45.6
+  }
+ }
+}

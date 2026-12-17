@@ -1,0 +1,42 @@
+[
+    [
+        "2026-12-17T18:40:05.380000+00:00",
+        "WaitingForInstanceWarmup",
+        "Launching a new EC2 instance: i-0d9b74205b1648658"
+    ],
+    [
+        "2026-12-17T18:35:58.429000+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-04fd32617a06282b9"
+    ],
+    [
+        "2026-12-17T18:28:12.326000+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-045ce21cef7d9d023"
+    ],
+    [
+        "2026-12-17T18:28:10.569000+00:00",
+        "Successful",
+        "Terminating EC2 instance: i-0acefd09cf064c1d5"
+    ],
+    [
+        "2026-12-17T18:24:12.822000+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-046ccb4324761ed8b"
+    ],
+    [
+        "2026-12-17T18:24:11.026000+00:00",
+        "Successful",
+        "Terminating EC2 instance: i-08dbddb96f9e60010"
+    ],
+    [
+        "2026-12-17T18:18:15.266000+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-0acefd09cf064c1d5"
+    ],
+    [
+        "2026-12-17T18:18:15.096000+00:00",
+        "Successful",
+        "Launching a new EC2 instance: i-08dbddb96f9e60010"
+    ]
+]

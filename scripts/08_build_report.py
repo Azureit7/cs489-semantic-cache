@@ -447,8 +447,15 @@ fill(by_start("[Describe the end-to-end flow"), [
     "usage and latency, sweep the threshold, calibrate it and replay the test stream through the real cache. "
     "Application: a FastAPI service on the same instance answers questions; it embeds the question, searches the FAISS "
     "index of cached questions, and either returns the cached answer or calls Amazon Nova Micro on Bedrock and caches "
-    "the result. Output: users reach a demo web page on port 8000 that shows each answer, whether it came from the cache, "
-    "the similarity score, the latency and the running cost; the cache can be snapshotted to S3 from the page.",
+    "the result. Output: users reach a demo web page that shows each answer, whether it came from the cache, "
+    "the similarity score, the latency and the running cost; the cache can be snapshotted to S3 from the page. "
+    "Scale-out: an AMI baked from the pipeline instance feeds a launch template and an Auto Scaling group of two to four "
+    "m7i-flex.large instances in two private subnets, one per Availability Zone, behind an internet-facing Application "
+    "Load Balancer in two public subnets (VPC 10.0.0.0/16, internet gateway, one NAT gateway for Bedrock calls, an S3 "
+    "gateway endpoint). The web instances accept port 8000 only from the load balancer's security group and have no SSH. "
+    "The group scales on average CPU with a 40% target. CloudWatch collects metrics, a log group receives the service "
+    "log, and a dashboard and two alarms watch CPU and target health; a Lambda function writes a summary of each result "
+    "upload. Both stacks are CloudFormation templates in the repository.",
 ])
 picture(T[2].rows[0].cells[0], ROOT / "report" / "fig1_architecture_column.png", 3.3)
 set_par(by_start("Fig. 1."), "Cloud architecture of the proposed system on AWS ({region}), showing the services used "
@@ -463,9 +470,13 @@ services = [
      "Amazon Nova Micro ({model_id}), Converse API, temperature 0, max {max_out} output tokens"),
     ("AWS IAM", "Access control without stored keys",
      "EC2 instance role, policy limited to one bucket and one Bedrock model"),
-    ("Amazon VPC", "Network isolation of the instance",
-     "Default VPC; SSH (22) key-only via EC2 Instance Connect; demo port 8000 from team IPs only"),
-    ("AWS Budgets", "Spending alert", "Monthly budget with e-mail alert"),
+    ("Amazon VPC", "Network isolation and public/private separation",
+     "10.0.0.0/16, 2 public + 2 private subnets in 2 AZs, internet gateway, NAT gateway, S3 endpoint"),
+    ("ALB + Auto Scaling", "Load balancing and scaling of the web tier",
+     "Internet-facing ALB, group of 2-4 instances, CPU target 40%, health check /stats"),
+    ("Amazon CloudWatch", "Monitoring", "Dashboard, log group /cs489/semcache, alarms (CPU, unhealthy targets)"),
+    ("AWS Lambda", "Result summary on each S3 upload", "Python 3.12, own IAM role and log group"),
+    ("AWS CloudFormation", "Reproducible deployment", "Stacks cs489-semcache and cs489-lambda"),
 ]
 while len(t2.rows) < len(services) + 1:
     add_row(t2, len(t2.rows) - 2)
@@ -477,10 +488,11 @@ fill(by_start("[Describe IAM roles"), [
     "No access keys exist in the code, the instance or this report. The EC2 instance assumes an IAM role whose policy "
     "(deploy/iam_policy.json) allows only s3:ListBucket, s3:GetObject and s3:PutObject on the project bucket and "
     "bedrock:InvokeModel on Amazon Nova Micro and its EU inference profile; boto3 obtains temporary credentials from the "
-    "instance metadata service. The instance runs in the default VPC; its security group admits SSH (port 22), which "
-    "accepts only key-based logins through EC2 Instance Connect, and the demo port 8000 only from the team's IP addresses. S3 objects are encrypted at rest with SSE-S3 and transferred "
-    "over HTTPS, and Bedrock calls use the AWS TLS endpoints. Console access uses individual sign-in with multi-factor "
-    "authentication on the root user.",
+    "instance metadata service. The pipeline instance runs in the default VPC; its security group admits SSH (port 22) with a key pair only "
+    "from the team's IP address, never from 0.0.0.0/0. The scalable web tier uses a separate role with the same S3 and Bedrock "
+    "limits plus write access to its own log group, runs in private subnets, and accepts port 8000 only from the load "
+    "balancer. Instances require IMDSv2. S3 objects are encrypted at rest with SSE-S3, versioning is on, Block Public "
+    "Access is on, and all calls use HTTPS.",
 ])
 fill(by_start("[Report the cloud resources consumed"), [
     "Resources consumed for Phase 2: the EC2 instance ran for {ec2_hours} hours at an on-demand price of "
