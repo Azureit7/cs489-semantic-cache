@@ -66,6 +66,12 @@ def pct(x):
     return None if x is None else 100 * x
 
 
+_alb = [pd.read_csv(p) for p in sorted(R.glob("alb_load_test*.csv"))]
+_n = int(sum(x.requests.sum() for x in _alb)) if _alb else 0
+_e = int(sum(x.errors.sum() for x in _alb)) if _alb else 0
+put("alb_total", _n, "{:,}"); put("alb_err", _e, "{}"); put("alb_err_pct", 100 * _e / max(1, _n + _e), "{:.2f}")
+
+
 if prep:
     put("raw_pairs", prep["raw_pairs"])
     put("raw_dup", prep["raw_duplicate_pairs"])
@@ -497,9 +503,11 @@ fill(by_start("[Describe IAM roles"), [
 fill(by_start("[Report the cloud resources consumed"), [
     "Resources consumed for Phase 2: the EC2 instance ran for {ec2_hours} hours at an on-demand price of "
     "${ec2_price} per hour; Bedrock processed {bench_tokens} tokens in the benchmark (${bench_cost}) plus the demo "
-    "traffic; and the bucket stores about {s3_gb} GB. The Billing console reports a total of ${billing_total} for the "
-    "project (Appendix), all covered by the account's free-plan credits. Prices were taken from the AWS price pages on "
-    "{price_date} [9], [10].",
+    "traffic; and the bucket stores about {s3_gb} GB. The scalable web tier (NAT gateway, load balancer and two to four "
+    "m7i-flex.large instances) was created on Dec. 17 and stays up until the demo; at the listed prices it costs roughly "
+    "0.3 to 0.4 USD per hour, so a day of running is on the order of 8 USD, and its largest parts are the instances and "
+    "the NAT gateway. This is our estimate from the price pages [9], [10] of {price_date}; the Billing console reports "
+    "a total of ${billing_total} for the project (Appendix).",
 ])
 
 # V. Methodology
@@ -611,6 +619,12 @@ fill(perf, [
     "on {tmax} threads ({scale_x}×). The deployed API, load-tested with cached questions from 1 to 8 concurrent "
     "clients, served {rps_1} requests/s with one client and peaked at {rps_max} requests/s with {conc_max} clients "
     "(Fig. 3), so a single small instance comfortably covers classroom-scale demo traffic.",
+    "Auto Scaling: we also load-tested the scalable deployment through the Application Load Balancer. Two load "
+    "generators on one laptop sent {alb_total} cache-hit requests in about 12 minutes ({alb_err} errors, {alb_err_pct}%). "
+    "Average CPU of the group rose from about 1% to 44% and then 63% (five-minute averages, peaks of 88%), the "
+    "target-tracking alarm fired, and the group grew from two to four instances (its maximum) in both Availability "
+    "Zones with no manual action. Latency seen by the test client (median above 1 s under load) reflects the single "
+    "laptop generating the load, not the service, so we do not report it as a service latency.",
 ])
 # Fig. 3: copy figure table + caption of Fig. 2 after the cloud-performance text
 last_perf = doc.paragraphs[[p._p for p in doc.paragraphs].index(perf._p) + 1]
