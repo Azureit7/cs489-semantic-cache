@@ -26,7 +26,7 @@ def note(x, y, t, color="#16191F", fs=7.6, ha="center"):
 
 ax.text(1.5, 94.5, "CS489 Phase 2 - Semantic cache for LLM applications on AWS (as deployed, eu-north-1)", fontsize=13, weight="bold", color=AWS_DARK, va="top")
 # cloud + region
-box(1, 3, 158, 88, AWS_DARK, label="AWS Cloud (account 110936969125)", fs=10.5)
+box(1, 3, 158, 88, AWS_DARK, label="AWS Cloud", fs=10.5)
 box(3, 5, 154, 82, BLUE, ls=(0, (6, 3)), label="Region: eu-north-1 (Stockholm)", fs=10)
 # outside-VPC regional services (right column)
 box(134, 8, 22, 76, "#7D8998", ls=(0, (2, 2)), lw=1, label="Regional services\n(outside the VPC)", fs=8.5, lc="#545B64")
