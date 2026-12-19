@@ -12,7 +12,12 @@ question. The project measures both sides on real data.
 | LLM answers on cache misses | Amazon Bedrock (Amazon Nova Micro, EU inference profile) |
 | Credentials | IAM role attached to the instance (no keys stored) |
 | Network and scaling | Custom VPC (2 public + 2 private subnets, 2 AZs), internet gateway, NAT gateway, Application Load Balancer, Auto Scaling group + launch template (CloudFormation) |
+| Results summary on upload | AWS Lambda `cs489-results-summary` (own role and log group) |
 | Monitoring | CloudWatch dashboard `cs489-semcache`, log group `/cs489/semcache`, alarms `cs489-high-cpu` and `cs489-unhealthy-targets` |
+
+Architecture diagram (as deployed): [`docs/aws_architecture.png`](docs/aws_architecture.png); editable draw.io source: `docs/CS489_AWS_Architecture.drawio`.
+
+Final submission files (report, slides, rubric sheet, AWS console screenshots): [`submission/`](submission/).
 
 **Approaches compared** (test stream of Quora Question Pairs):
 1. No cache (reference cost)
