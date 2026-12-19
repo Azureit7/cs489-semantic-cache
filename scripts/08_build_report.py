@@ -463,7 +463,8 @@ fill(by_start("[Describe the end-to-end flow"), [
     "log, and a dashboard and two alarms watch CPU and target health; a Lambda function writes a summary of each result "
     "upload. Both stacks are CloudFormation templates in the repository.",
 ])
-picture(T[2].rows[0].cells[0], ROOT / "report" / "fig1_architecture_column.png", 3.3)
+# Architecture diagram drawn in draw.io (docs/CS489_AWS_Architecture.drawio); the final report places it full page width.
+picture(T[2].rows[0].cells[0], ROOT / "report" / "fig1_architecture.png", 3.3)
 set_par(by_start("Fig. 1."), "Cloud architecture of the proposed system on AWS ({region}), showing the services used "
         "and the data flow.", keep_first_runs=1)
 t2 = T[3]
